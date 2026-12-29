@@ -1,0 +1,9 @@
+/BeanC3/build*/
+/BeanC3/sdkconfig
+/BeanC3/sdkconfig.old
+/BeanC3/managed_components/
+/BeanC3/.vscode/
+__pycache__/
+*.bin
+*.elf
+*.log
