@@ -517,7 +517,7 @@ void app_main(void)
         ESP_LOGI(TAG,"Y2 32768 Hz selected");
     else
         ESP_LOGW(TAG,"Y2 unavailable, check RTC fallback and BLE sleep current");
-    ESP_LOGI(TAG,"R5.3 0.5.2 / SPI / eMMC / %s",PROFILE_NAME);
+    ESP_LOGI(TAG,"R5.3 0.5.3 / SPI / eMMC / %s",PROFILE_NAME);
     bridge_init();
     uint8_t mac[6];
     ESP_ERROR_CHECK(esp_read_mac(mac, ESP_MAC_BT));

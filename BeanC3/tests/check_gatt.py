@@ -20,7 +20,7 @@ for flag in ("ESPTOOLPY_FLASHSIZE_4MB", "RTC_CLK_SRC_EXT_CRYS", "PM_ENABLE",
              "BT_CTRL_MODEM_SLEEP", "FREERTOS_USE_TICKLESS_IDLE"):
     assert f"#define CONFIG_{flag} 1" in cfg, flag
 fw = (build / "BeanC3.bin").read_bytes()
-assert b"Bean-A4-0.5.2" in fw
+assert b"Bean-A4-0.5.3" in fw
 assert (b"OPEN TEST" in fw) == test
 assert all(UUID(f"6e40000{i}-b5a3-f393-e0a9-e50e24dcca9e").bytes[::-1] in fw for i in (1,2,3))
 print(build.name, len(fw), "bytes")

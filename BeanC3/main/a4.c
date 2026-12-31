@@ -251,6 +251,14 @@ bool a4_write(A4 *s,const uint8_t *p,size_t n)
         a4_reply(s,op,NULL,0,false);
         return true;
     }
+    if (op==BEAN_VAD) {
+        if (!valid_vad_request(p,len)) return false;
+        memcpy(req+1,p,len);
+        if (bridge_a4(req,len+1,buf)!=3 || buf[0] || !valid_vad(buf[1],buf[2])) return false;
+        const uint8_t reply[]={'B','V',BEAN_VAD_VERSION,buf[1],buf[2]};
+        a4_reply(s,op,reply,sizeof reply,false);
+        return true;
+    }
     if (op==0xf6) {
         if (!a4_valid_name(p,len) || !a4_set_name(p,len)) return false;
         code(s,op,1);
@@ -288,7 +296,7 @@ bool a4_write(A4 *s,const uint8_t *p,size_t n)
         s->sending=true;
         break;
     case 0x17: {
-        static const char version[]="Bean-A4-0.5.2";
+        static const char version[]="Bean-A4-0.5.3";
         a4_reply(s,op,version,sizeof version-1,true);
         break;
     }
